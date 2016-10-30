@@ -12,7 +12,7 @@ Method: **POST**
 * `email` : The users email
 * `preferredLocale` (optional) : This users language. By default the requests settings will be read.
 
-On success this returns the user object. An email with a verification link will also be sent.
+On success this returns the user object and sends an email with the verification link.
 On failure, an error object is returned.
 
 ### Local Mail Verification
@@ -34,5 +34,11 @@ Parameters:
 ## Facebook, Twitter, Google
 URL: `/v1/auth/{facebook|twitter|google}/login`
 Method: **GET***
-Redirects to the OAuth Provider and back, then calls a function called `booki_login` on `window.opener`. In other words this login window should be opened in a popup.
+Parameters: None
+
+## Retrieve AuthToken
+All Authentication Methods will call a function called `booki_login` on `window.opener`. In other words, a login window should be opened.
 e.g. `window.open("https://booki.me/v1/auth/google/login", "Booki Login", "width=500,height=500");`
+
+The function `booki_login` should accept one argument. This argument will look somewhat like
+`{success: true, authToken: '000000000', error: null}`
