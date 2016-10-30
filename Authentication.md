@@ -43,7 +43,7 @@ The `app_id` is required because simply doing `res.header("Access-Control-Allow-
 ## Facebook, Twitter, Google
 URL: `/v1/auth/{facebook|twitter|google}/login`
 
-Method: **GET***
+Method: **GET**
 
 Parameters: None
 
