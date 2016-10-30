@@ -1,10 +1,11 @@
 Authentication is possible with
-* Local Credentials
+* [Local Authentication](#local-authentication)
 * Facebook
 * Twitter
 * Google
 
-## Local Registration
+## Local Authentication
+### Local Registration
 URL: `/v1/register`
 Method: **POST**
 * `first_name` : The users first name. This will be the display name.
@@ -14,7 +15,7 @@ Method: **POST**
 On success this returns the user object. An email with a verification link will also be sent.
 On failure, an error object is returned.
 
-## Local Mail Verification
+### Local Mail Verification
 URL `/v1/verify-email`
 Method: **GET**
 * `email` : The users email
@@ -23,7 +24,7 @@ Method: **GET**
 
 Returns `{success: true}` on a success and an error object on failure.
 
-## Local Login
+### Local Login
 URL: `/v1/auth/local/login`
 Method: **POST**
 Parameters:
