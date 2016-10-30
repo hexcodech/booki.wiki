@@ -29,19 +29,18 @@ Method: **GET**
 Returns `{success: true}` on a success and an error object on failure.
 
 ### Local Login
-URL: `/v1/auth/local/login`
+URL: `/v1/auth/local/login/:app_id`
 
 Method: **POST**
 
 Parameters:
 * `username` : The users email
 * `password` : The users password
-* `app_id` : The id of the app. Used to lookup the callback URL.
 
 The `app_id` is required because simply doing `res.header("Access-Control-Allow-Origin", "*");` would enable hackers to perform CSRF by for example calling `/v1/auth/google/login` in a hidden ajax request / iframe and then simply retrieving the auth token if the user was already logged in.
 
 ## Facebook, Twitter, Google
-URL: `/v1/auth/{facebook|twitter|google}/login`
+URL: `/v1/auth/{facebook|twitter|google}/login/:app_id`
 
 Method: **GET**
 
