@@ -38,7 +38,7 @@ Parameters:
 * `password` : The users password
 * `app_id` : The id of the app. Used to lookup the callback URL.
 
-The `app_id` is required because simply doing `res.header("Access-Control-Allow-Origin", "*");` would enable hackers to perform CSRF by for example calling the authentication in a hidden ajax request / iframe and then simply retrieving the auth token.
+The `app_id` is required because simply doing `res.header("Access-Control-Allow-Origin", "*");` would enable hackers to perform CSRF by for example calling `/v1/auth/google/login` in a hidden ajax request / iframe and then simply retrieving the auth token if the user was already logged in.
 
 ## Facebook, Twitter, Google
 URL: `/v1/auth/{facebook|twitter|google}/login`
