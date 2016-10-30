@@ -36,6 +36,9 @@ Method: **POST**
 Parameters:
 * `username` : The users email
 * `password` : The users password
+* `app_id` : The id of the app. Used to lookup the callback URL.
+
+The `app_id` is required because simply doing `res.header("Access-Control-Allow-Origin", "*");` would enable hackers to perform CSRF by for example calling the authentication in a hidden ajax request / iframe and then simply retrieving the auth token.
 
 ## Facebook, Twitter, Google
 URL: `/v1/auth/{facebook|twitter|google}/login`
@@ -45,8 +48,7 @@ Method: **GET***
 Parameters: None
 
 ## Retrieve AuthToken
-All Authentication Methods will call a function called `booki_login` on `window.opener`. In other words, a login window should be opened.
-e.g. `window.open("https://booki.me/v1/auth/google/login", "Booki Login", "width=500,height=500");`
-
-The function `booki_login` should accept one argument. This argument will look somewhat like
-`{success: true, authToken: '000000000', error: null}`
+All Authentication Methods will do a **GET**-Request on the callback URL with the following parameters:
+* success (boolean) Whether the authentication succeeded.
+* authToken (String) The auth token.
+* error (Object) An error object on failure or `null` on success
