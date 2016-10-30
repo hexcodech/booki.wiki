@@ -46,7 +46,7 @@ Method: **GET**
 
 Parameters: None
 
-## Retrieve AuthToken
+## Retrieve AuthToken [NOT WORKING YET]
 All authentication methods will do a **GET**-Request on the callback URL with the following parameters:
 * success (boolean) Whether the authentication succeeded.
 * authToken (String) The auth token.
