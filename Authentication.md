@@ -4,7 +4,7 @@ Authentication is possible with
 * Twitter
 * Google
 
-# Local Registration
+## Local Registration
 URL: `/v1/register`
 Method: **POST**
 * `first_name` : The users first name. This will be the display name.
@@ -14,7 +14,7 @@ Method: **POST**
 On success this returns the user object. An email with a verification link will also be sent.
 On failure, an error object is returned.
 
-# Local Mail Verification
+## Local Mail Verification
 URL `/v1/verify-email`
 Method: **GET**
 * `email` : The users email
@@ -23,14 +23,14 @@ Method: **GET**
 
 Returns `{success: true}` on a success and an error object on failure.
 
-# Local Login
+## Local Login
 URL: `/v1/auth/local/login`
 Method: **POST**
 Parameters:
 * `username` : The users email
 * `password` : The users password
 
-# Facebook, Twitter, Google
+## Facebook, Twitter, Google
 URL: `/v1/auth/{facebook|twitter|google}/login`
 Method: **GET***
 Redirects to the OAuth Provider and back, then calls a function called `booki_login` on `window.opener`. In other words this login window should be opened in a popup.
