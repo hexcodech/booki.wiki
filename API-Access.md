@@ -1,6 +1,6 @@
 When sending requests, the easiest way is to use json. A helper function may look like the follwing:
 
-	static fetchApi(path = "/", method = "GET", params = {}, accessToken = null, version = API_VERSION){
+	const fetchApi = (path = "/", method = "GET", params = {}, accessToken = null, version = API_VERSION) => {
 		
 		return new Promise((resolve, reject) => {
 			let http = new XMLHttpRequest();
